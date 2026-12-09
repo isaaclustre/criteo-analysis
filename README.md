@@ -17,7 +17,7 @@ conversion rate, (3) finds the relationship the effect of ads and a person's fea
 within ± 0.1 standard deviations. 
 2. The raw difference in conversion rate (lift) is 0.115 percentage points. The relative lift is 59%. Adjusting for the features via a logistic regression
 model gives a lift of 0.094. 
-3. 3.126% of treated people became customers because of their exposure to an ad. 
+3. 3.196% of treated people became customers because of their exposure to an ad. 
 4. Whether Criteo's services are worth it or not depends on the cost of per 1000 impressions, the number of impressions made by one exposed user, 
 and how the profit made on an incremental purchase. Out of 245 scenarios, the raw lift was significantly above 196 of the break-even lifts. For another
 48 scenarios, the raw lift was significantly below the break-even lift, and for one scenario the decision was inconclusive. 
@@ -26,7 +26,7 @@ and how the profit made on an incremental purchase. Out of 245 scenarios, the ra
 
 A retargeting advertiser pays for every 1000 impressions on their ads, rather than conversions. An advertiser makes a decision based off 
 of **incrementality**: the conversions that would not have happened if not for the ads. Recording this would require foresight into what an 
-ad-exposed user would have done if they untreated; so, we must estimate it with an experiment that randomly witholds the campaign from part
+ad-exposed user would have done if they untreated; so, we must estimate it with an experiment that randomly withholds the campaign from part
 of the audience. This project uses one such experiment the following two questions: 
 1. Does the campaign create customers at all?
 2. At what combination of impression price and profit per sale does the campaign stop becoming worth it?
@@ -93,7 +93,7 @@ One row is one user.
 | `conversion` | binary | User made a purchase |
 
 The difference between `treatment` and `exposure` is key. Treatment assignment is randomized, whereas exposure is not. A user is only exposed to an ad if 
-Criteo's bidder won an auction for them. Additionally, individuals are deemed more likely to be are also more likely to be exposed. 
+Criteo's bidder won an auction for them. Additionally, individuals are deemed more likely to be exposed. 
 
 ### Assumptions made in place of missing data.
 
@@ -179,7 +179,7 @@ error of roughly that size, in that direction. The holdout costs 15% of reach, i
 
 The campaign is profitable when:
 
-$$k \times \text{CPM} \;<\; 32\,m$$
+`k × CPM < 32 × m`.
 
 where *k* = impressions per exposed user, *CPM* = cost per 1000 impressions, and *m* = profit per purchase. 
 
@@ -195,7 +195,7 @@ even if *CPM* or *k* are low. If profits are low, Then more scenarios start to i
 CPM down by half. Whichever is cheaper to achieve is the one to pursue.
 
 **The inconclusive region is thin.** At 14 million users the estimate is precise enough that almost every cell resolves to a clear Keep or Cut; only scenario 
-sat within a few percent of break-even and returend inconclusive. Knowing the profit per purchase is the primary binding constraint, rather than the limitations
+sat within a few percent of break-even and returned inconclusive. Knowing the profit per purchase is the primary binding constraint, rather than the limitations
 of the experiment. 
 
 ## Limitations
@@ -220,7 +220,7 @@ But `f0`–`f11` are randomly projected for anonymity, so no targeting rule can 
 **No time dimension exists.** Without timestamps there is no way to assess novelty effects, decay, or whether a campaign producing 0.115 pp in this window would 
 still do so after sustained exposure.
 
-**The split costs power.** Running steps 5 and 6 on half the data each is makes the heterogeneity claim vlaid, but it also means weak true interactions may have gone 
+**The split costs power.** Running steps 5 and 6 on half the data each is makes the heterogeneity claim valid, but it also means weak true interactions may have gone 
 undetected in the discovery stage. The interactions reported here are a lower bound on what exists. 
 
 ## Repository structure
