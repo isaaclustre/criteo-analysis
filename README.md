@@ -1,6 +1,6 @@
 # Does Advertising Create Customers?
 
-Tableau Visualization: https://public.tableau.com/app/profile/isaac.lustre/viz/DoesAdvertisingCreateProfitACriteoIncrementalityAnalysis_/Decision
+Tableau Dashboard: https://public.tableau.com/app/profile/isaac.lustre/viz/DoesAdvertisingCreateProfitACriteoIncrementalityAnalysis_/Decision
 
 <p align="center">
   <a href="https://public.tableau.com/app/profile/isaac.lustre/viz/DoesAdvertisingCreateProfitACriteoIncrementalityAnalysis_/Decision">
