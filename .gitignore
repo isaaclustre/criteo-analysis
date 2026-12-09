@@ -1,0 +1,43 @@
+# ---- Data -----------------------------------------------------------------
+# The raw Criteo file is 311 MB, past GitHub's 100 MB per-file limit.
+# python/download_data.ipynb regenerates it from Hugging Face in one cell,
+# so ignoring it costs a reviewer nothing.
+#
+# data/processed/ is deliberately NOT ignored: those CSVs are small
+# (44 KB at the largest) and the Tableau workbook sources them.
+data/raw/*.csv.gz
+data/raw/.cache/
+
+# ---- macOS ----------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ---- Jupyter --------------------------------------------------------------
+.ipynb_checkpoints/
+.virtual_documents/
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-version
+
+# ---- Credentials ----------------------------------------------------------
+# The notebooks prompt for the Postgres password with getpass, so nothing is
+# stored in the repo today. These guard against that changing.
+.env
+*.pgpass
+
+# ---- IDEs -----------------------------------------------------------------
+.idea/
+.vscode/
+
+# ---- Tableau --------------------------------------------------------------
+# Commit the packaged workbook (.twbx); ignore recovery files and extracts.
+*.twbr
+*.hyper
+*.tde

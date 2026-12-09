@@ -1,0 +1,32 @@
+# Does Advertising Create Customers? A Criteo Incrementality Analysis
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Requires Python 3.10+ and a local PostgreSQL server (16+). The scripts in
+# sql/ build the `criteo` database; the notebooks read from it via psycopg2.
+
+# --- Core numerics ---------------------------------------------------------
+numpy>=1.24
+pandas>=2.0
+
+# --- Statistics ------------------------------------------------------------
+# scipy       : norm, chi2, chi2_contingency, special.expit
+# statsmodels : Logit, proportions_ztest, confint_proportions_2indep,
+#               multipletests (Benjamini-Hochberg)
+scipy>=1.10
+statsmodels>=0.14
+
+# --- Database --------------------------------------------------------------
+# psycopg2-binary ships prebuilt wheels, so no local pg_config is required.
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
+
+# --- Data acquisition ------------------------------------------------------
+# hf_hub_download retrieves criteo-research-uplift-v2.1.csv.gz
+# (see python/download_data.ipynb)
+huggingface_hub>=0.20
+
+# --- Plotting and notebooks -----------------------------------------------
+matplotlib>=3.7
+jupyterlab>=4.0
