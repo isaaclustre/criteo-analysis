@@ -76,7 +76,7 @@ The third verdict is deliberate. A rule that only ever returns Keep or Cut force
 
 One row is one user.
 
-| | |
+| Metric | Value |
 |---|---|
 | Rows | 13,979,592 |
 | Assigned to campaign / held out | 85% / 15% |
@@ -309,7 +309,7 @@ so a reviewer who reorders the load will see different interaction results but t
 
 ## Tech stack
 
-| | |
+| Software | Utilization |
 |---|---|
 | **PostgreSQL 16** | All data preparation: loading 14M rows, standardizing the twelve features against pooled means, computing per-arm group statistics, and assigning the discovery/confirmation split |
 | **Python 3.11** | pandas and NumPy for data handling, SciPy for the test distributions, statsmodels for the logistic regressions and Benjamini–Hochberg correction, SQLAlchemy and psycopg2 for the database connection |
